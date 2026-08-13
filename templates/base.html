@@ -1,0 +1,53 @@
+{%load static%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}ProjectUno{% endblock %}</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <nav>
+        <h1>University Hub Portal</h1>
+
+        <a href="/courses/">Courses</a> |
+        <a href="/departments/">Departments</a> |
+        <a href="/students/">Students</a> |
+        <a href="/admin/">Admin</a>
+        <a href="/register-students/">Register</a>
+
+
+
+    {% if user.is_authenticated %}
+    <span>Welcome, {{ user.username }}!</span>
+
+    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+    {% else %}
+    <a href="{% url 'login' %}">Login</a> |
+    <a href="{% url 'register' %}">Sign Up</a>
+    {% endif %}
+    </nav>
+
+</body>
+    <hr>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+
+        <footer>
+            <p>© 2026 University Hub</p>
+        </footer>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Departments{% endblock %}
+
+{% block content %}
+
+<h2>Departments</h2>
+
+<ul>
+
+{% for dept in departments %}
+<li>
+{{ dept.name }} - Head: {{ dept.head_of_dept }}
+</li>
+{% endfor %}
+
+</ul>
+
+{% endblock %}
